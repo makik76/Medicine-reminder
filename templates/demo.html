@@ -1,0 +1,422 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Live Demo | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .demo-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 5rem 2rem 8rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .demo-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .demo-container {
+        max-width: 1400px;
+        margin: -5rem auto 4rem;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .phone-mockup-large {
+        background: white;
+        border-radius: 40px;
+        padding: 1.5rem;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 2rem;
+        animation: slideInLeft 1s ease;
+    }
+
+    .phone-screen-large {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        border-radius: 30px;
+        padding: 2rem;
+        min-height: 600px;
+        position: relative;
+    }
+
+    .demo-time {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 2rem;
+    }
+
+    .medicine-card-demo {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        animation: slideInRight 0.6s ease;
+        animation-fill-mode: both;
+    }
+
+    .medicine-card-demo:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .medicine-card-demo:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .medicine-card-demo:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+    .medicine-card-demo:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .medicine-card-demo.taken {
+        opacity: 0.6;
+    }
+
+    .medicine-icon-demo {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+
+    .medicine-info-demo {
+        flex: 1;
+    }
+
+    .medicine-info-demo h4 {
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+    }
+
+    .medicine-info-demo p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .medicine-action {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-check {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-check:hover {
+        background: #218838;
+        transform: scale(1.1);
+    }
+
+    .btn-skip {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-skip:hover {
+        background: #5a6268;
+        transform: scale(1.1);
+    }
+
+    .demo-features {
+        animation: fadeInUp 1s ease;
+    }
+
+    .feature-demo-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-demo-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-demo-card h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .feature-demo-card p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+
+    @media (max-width: 1024px) {
+        .demo-container {
+            grid-template-columns: 1fr;
+        }
+
+        .phone-mockup-large {
+            position: relative;
+            top: 0;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0.6;
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        to {
+            transform: translateX(100px);
+            opacity: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="demo-hero">
+    <h1>🎥 See MediCare+ in Action</h1>
+    <p style="font-size: 1.2rem; opacity: 0.95;">Experience how easy it is to manage your medications</p>
+</section>
+
+<section class="demo-container">
+    <div class="phone-mockup-large">
+        <div class="phone-screen-large">
+            <div class="demo-time" id="current-time">9:00 AM</div>
+            <h3 style="text-align: center; color: #333; margin-bottom: 2rem;">Today's Reminders</h3>
+
+            <div class="medicine-card-demo" data-medicine="aspirin">
+                <div class="medicine-icon-demo" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    💊
+                </div>
+                <div class="medicine-info-demo">
+                    <h4>Aspirin 100mg</h4>
+                    <p>⏰ Take at 9:00 AM</p>
+                    <p style="font-size: 0.85rem; color: #999;">Take with food and water</p>
+                </div>
+                <div class="medicine-action">
+                    <button class="btn-icon btn-check" onclick="markTaken(this)" title="Mark as Taken">✓</button>
+                    <button class="btn-icon btn-skip" onclick="skipMedicine(this)" title="Skip">⊘</button>
+                </div>
+            </div>
+
+            <div class="medicine-card-demo" data-medicine="insulin">
+                <div class="medicine-icon-demo" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    💉
+                </div>
+                <div class="medicine-info-demo">
+                    <h4>Insulin Shot</h4>
+                    <p>⏰ Take at 2:00 PM</p>
+                    <p style="font-size: 0.85rem; color: #999;">Inject before meal</p>
+                </div>
+                <div class="medicine-action">
+                    <button class="btn-icon btn-check" onclick="markTaken(this)" title="Mark as Taken">✓</button>
+                    <button class="btn-icon btn-skip" onclick="skipMedicine(this)" title="Skip">⊘</button>
+                </div>
+            </div>
+
+            <div class="medicine-card-demo" data-medicine="vitamin">
+                <div class="medicine-icon-demo" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    💊
+                </div>
+                <div class="medicine-info-demo">
+                    <h4>Vitamin D3</h4>
+                    <p>⏰ Take at 8:00 PM</p>
+                    <p style="font-size: 0.85rem; color: #999;">Take after dinner</p>
+                </div>
+                <div class="medicine-action">
+                    <button class="btn-icon btn-check" onclick="markTaken(this)" title="Mark as Taken">✓</button>
+                    <button class="btn-icon btn-skip" onclick="skipMedicine(this)" title="Skip">⊘</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-features">
+        <h2 style="color: #333; margin-bottom: 2rem; font-size: 2.5rem;">Try It Yourself!</h2>
+        <p style="color: #666; font-size: 1.1rem; margin-bottom: 3rem; line-height: 1.6;">Click the checkmark (✓) or
+            skip (⊘) buttons on the medicine cards to see how easy it is to track your medication adherence.</p>
+
+        <div class="feature-demo-card">
+            <h3>⏰ Smart Reminders</h3>
+            <p>Get notified at the perfect time for each medication. Never miss a dose with our intelligent reminder
+                system that adapts to your schedule.</p>
+        </div>
+
+        <div class="feature-demo-card">
+            <h3>📊 Track Progress</h3>
+            <p>Monitor your adherence rate and see detailed analytics. Share progress reports with your healthcare
+                provider for better care coordination.</p>
+        </div>
+
+        <div class="feature-demo-card">
+            <h3>🏥 Find Pharmacies</h3>
+            <p>Locate nearby pharmacies and check real-time medicine availability. Compare prices and get directions
+                instantly.</p>
+        </div>
+
+        <div class="feature-demo-card">
+            <h3>🔒 Secure & Private</h3>
+            <p>Your health data is protected with bank-level encryption and HIPAA compliance. We take your privacy
+                seriously.</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{% url 'signup' %}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 3rem;">Start
+                Your Free Trial</a>
+            <p style="color: #999; margin-top: 1rem;">No credit card required • 14-day free trial</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Update time
+    function updateTime() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 || 12;
+        const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
+        const timeEl = document.getElementById('current-time');
+        if (timeEl) {
+            timeEl.textContent = displayHours + ':' + displayMinutes + ' ' + ampm;
+        }
+    }
+
+    updateTime();
+    setInterval(updateTime, 60000);
+
+    // Mark medicine as taken
+    function markTaken(button) {
+        const card = button.closest('.medicine-card-demo');
+        card.classList.add('taken');
+        card.style.animation = 'fadeOut 0.5s ease';
+
+        setTimeout(() => {
+            card.style.opacity = '0.6';
+            card.style.animation = 'none';
+            const checkMark = document.createElement('div');
+            checkMark.style.cssText = 'position: absolute; top: 10px; right: 10px; background: #28a745; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;';
+            checkMark.textContent = '✓';
+            card.style.position = 'relative';
+            card.appendChild(checkMark);
+
+            button.closest('.medicine-action').style.display = 'none';
+        }, 500);
+    }
+
+    // Skip medicine
+    function skipMedicine(button) {
+        const card = button.closest('.medicine-card-demo');
+        card.style.animation = 'slideOutRight 0.5s ease';
+
+        setTimeout(() => {
+            card.style.display = 'none';
+        }, 500);
+    }
+</script>
+{% endblock %}

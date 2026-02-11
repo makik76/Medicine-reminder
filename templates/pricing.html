@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pricing | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pricing-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 5rem 2rem 3rem;
+        text-align: center;
+    }
+
+    .pricing-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .pricing-hero p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+    }
+
+    .pricing-container {
+        max-width: 1200px;
+        margin: -3rem auto 4rem;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .pricing-card.featured {
+        border: 3px solid #667eea;
+    }
+
+    .pricing-badge {
+        position: absolute;
+        top: -15px;
+        right: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .pricing-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .pricing-price {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #667eea;
+        margin: 1.5rem 0;
+    }
+
+    .pricing-price span {
+        font-size: 1.2rem;
+        color: #666;
+    }
+
+    .pricing-features {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+    }
+
+    .pricing-features li {
+        padding: 0.8rem 0;
+        color: #555;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .pricing-features li:before {
+        content: "✓";
+        color: #28a745;
+        font-weight: bold;
+        font-size: 1.3rem;
+    }
+
+    .pricing-features li.disabled {
+        opacity: 0.4;
+    }
+
+    .pricing-features li.disabled:before {
+        content: "✗";
+        color: #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="pricing-hero">
+    <h1>💰 Simple, Transparent Pricing</h1>
+    <p>Choose the plan that's right for you. All plans include a 14-day free trial.</p>
+</section>
+
+<section class="pricing-container">
+    <!-- Free Plan -->
+    <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="pricing-price">$0<span>/month</span></div>
+        <ul class="pricing-features">
+            <li>Up to 3 medications</li>
+            <li>Basic reminders (email only)</li>
+            <li>Weekly adherence reports</li>
+            <li>Community support</li>
+            <li class="disabled">SMS notifications</li>
+            <li class="disabled">Pharmacy finder</li>
+            <li class="disabled">Priority support</li>
+        </ul>
+        <a href="{% url 'signup' %}" class="btn btn-primary" style="width: 100%; text-align: center;">Get Started
+            Free</a>
+    </div>
+
+    <!-- Pro Plan -->
+    <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="pricing-price">$9.99<span>/month</span></div>
+        <ul class="pricing-features">
+            <li>Unlimited medications</li>
+            <li>All notification types (email, SMS, push)</li>
+            <li>Daily adherence reports</li>
+            <li>Pharmacy finder with real-time stock</li>
+            <li>Export reports for doctors</li>
+            <li>Priority email support</li>
+            <li class="disabled">Healthcare provider integration</li>
+        </ul>
+        <a href="{% url 'signup' %}" class="btn btn-primary" style="width: 100%; text-align: center;">Start Free
+            Trial</a>
+    </div>
+
+    <!-- Enterprise Plan -->
+    <div class="pricing-card">
+        <h3>Enterprise</h3>
+        <div class="pricing-price">$29.99<span>/month</span></div>
+        <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>Healthcare provider integration</li>
+            <li>Family plan (up to 5 members)</li>
+            <li>Advanced analytics dashboard</li>
+            <li>Custom reminder schedules</li>
+            <li>24/7 phone support</li>
+            <li>Dedicated account manager</li>
+        </ul>
+        <a href="{% url 'signup' %}" class="btn btn-primary" style="width: 100%; text-align: center;">Start Free
+            Trial</a>
+    </div>
+</section>
+
+<section class="cta" style="margin-top: 3rem;">
+    <div class="cta-container">
+        <h2>Start Your Free 14-Day Trial</h2>
+        <p>No credit card required. Cancel anytime.</p>
+        <a href="{% url 'signup' %}" class="btn btn-primary">Get Started Now</a>
+    </div>
+</section>
+{% endblock %}
+
+
+</html>

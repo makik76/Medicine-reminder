@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        max-width: 900px;
+        margin: 100px auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        background: white;
+        padding: 3rem;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .profile-info h1 {
+        font-size: 2.2rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-info p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+
+    .profile-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .profile-card h3 {
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #444;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s;
+    }
+
+    .btn-update:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .health-summary {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-top: 1rem;
+    }
+
+    .health-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+    }
+
+    .health-label {
+        font-weight: 600;
+        color: #666;
+    }
+
+    .health-value {
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.username|make_list|first|upper }}
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.get_full_name|default:user.username }}</h1>
+            <p>Member since {{ user.date_joined|date:"F Y" }}</p>
+            <p style="font-size: 0.9rem; margin-top: 5px;">📍 {{ user.email }}</p>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+        <div class="profile-card">
+            <h3>👤 Personal & Medical Information</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    {{ form.phone }}
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    {{ form.date_of_birth }}
+                </div>
+                <div class="form-group">
+                    <label>Medical Conditions</label>
+                    {{ form.medical_conditions }}
+                </div>
+                <div class="form-group">
+                    <label>Emergency Contact</label>
+                    {{ form.emergency_contact }}
+                </div>
+                <button type="submit" class="btn-update">Update Profile</button>
+            </form>
+        </div>
+
+        <div class="profile-sidebar">
+            <div class="profile-card">
+                <h3>📊 Health Summary</h3>
+                <div class="health-summary">
+                    <div class="health-item">
+                        <span class="health-label">Total Medicines:</span>
+                        <span class="health-value">{{ user.medicines.count }}</span>
+                    </div>
+                    <div class="health-item">
+                        <span class="health-label">Active Reminders:</span>
+                        <span class="health-value">{{ user.reminders.count }}</span>
+                    </div>
+                </div>
+
+                <div class="health-summary" style="margin-top: 2rem; background: #fff3cd;">
+                    <p style="font-size: 0.85rem; color: #856404; text-align: center;">
+                        <strong>Note:</strong> Keep your medical info up to date for better care recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+</html>

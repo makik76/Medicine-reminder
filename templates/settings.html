@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Settings | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-container {
+        max-width: 800px;
+        margin: 100px auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .settings-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .settings-header {
+        margin-bottom: 3rem;
+    }
+
+    .settings-header h1 {
+        font-size: 2.2rem;
+        color: #333;
+    }
+
+    .settings-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .settings-info h4 {
+        font-size: 1.1rem;
+        color: #333;
+        margin-bottom: 0.2rem;
+    }
+
+    .settings-info p {
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+    /* Toggle Switch */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    input:checked+.slider {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    input:checked+.slider:before {
+        transform: translateX(26px);
+    }
+
+    .btn-danger {
+        background: #ff4d4d;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <div class="settings-card">
+        <div class="settings-header">
+            <h1>⚙️ App Settings</h1>
+            <p>Manage your notification and app preferences.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="settings-section">
+                <!-- Phone Number -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4>Phone Number</h4>
+                        <p>For WhatsApp notifications.</p>
+                    </div>
+                    <div>
+                        {{ form.phone }}
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4>Email Reminders</h4>
+                        <p>Receive email alerts for your medications.</p>
+                    </div>
+                    <label class="switch">
+                        {{ form.email_notifications }}
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4>WhatsApp Notifications</h4>
+                        <p>Receive pre-filled message links for WhatsApp.</p>
+                    </div>
+                    <label class="switch">
+                        {{ form.whatsapp_notifications }}
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4>Sound Notifications</h4>
+                        <p>Play a sound when a medicine alarm triggers.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: right;">
+                <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem;">Save Changes</button>
+            </div>
+        </form>
+
+        <div class="settings-section" style="margin-top: 3rem;">
+            <h3 style="margin-bottom: 1.5rem;">Privacy & Account</h3>
+            <div class="settings-row">
+                <div class="settings-info">
+                    <h4>Anonymous Usage Statistics</h4>
+                    <p>Help us improve by sharing non-personal usage data.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="settings-row" style="border: none;">
+                <div class="settings-info">
+                    <h4>Delete Account</h4>
+                    <p>Permanently remove your account and all health data.</p>
+                </div>
+                <button class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+</html>

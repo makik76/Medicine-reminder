@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Medicine | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 100px auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 25px;
+        padding: 3rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .form-header h1 {
+        color: #333;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: #666;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-actions {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-cancel {
+        background: #e9ecef;
+        color: #495057;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        flex: 1;
+    }
+
+    .btn-submit-large {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        flex: 2;
+        transition: all 0.3s;
+    }
+
+    .btn-submit-large:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #444;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1>➕ Add New Medicine</h1>
+            <p>Add the details of your medication below</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="full-width">
+                    <label for="id_name">Medicine Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div>
+                    <label for="id_medicine_type">Type</label>
+                    {{ form.medicine_type }}
+                </div>
+
+                <div>
+                    <label for="id_dosage">Dosage</label>
+                    {{ form.dosage }}
+                </div>
+
+                <div class="full-width">
+                    <label for="id_instructions">Instructions</label>
+                    {{ form.instructions }}
+                </div>
+
+                <div class="full-width">
+                    <label for="id_purpose">Purpose</label>
+                    {{ form.purpose }}
+                </div>
+
+                <div class="full-width">
+                    <label for="id_side_effects">Side Effects (Optional)</label>
+                    {{ form.side_effects }}
+                </div>
+
+                <div>
+                    <label for="id_prescribing_doctor">Doctor</label>
+                    {{ form.prescribing_doctor }}
+                </div>
+
+                <div>
+                    <label for="id_prescription_date">Prescription Date</label>
+                    {{ form.prescription_date }}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'room' %}" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-submit-large">Save Medicine</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+
+</html>

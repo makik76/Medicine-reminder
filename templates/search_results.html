@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .results-container {
+        max-width: 1000px;
+        margin: -2rem auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .search-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .stock-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .stock-card {
+        background: white;
+        border: 1px solid #edf2f7;
+        border-radius: 15px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .stock-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        border-color: #667eea;
+    }
+
+    .pharmacy-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #667eea;
+    }
+
+    .availability-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .in-stock {
+        background: #e6fffa;
+        color: #2c7a7b;
+    }
+
+    .out-of-stock {
+        background: #fff5f5;
+        color: #c53030;
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="search-hero">
+    <h1>Search Results for "{{ query }}"</h1>
+    <p>Found {{ results|length }} availability listings</p>
+</section>
+
+<section class="results-container">
+    <div class="search-card">
+        <form action="{% url 'medicine_search' %}" method="GET" style="display: flex; gap: 1rem;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search medicine..."
+                style="flex: 1; padding: 0.8rem 1.5rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+            <button type="submit" class="btn btn-primary" style="margin: 0; padding: 0.8rem 2rem;">Search</button>
+        </form>
+    </div>
+
+    {% if results %}
+    <div class="stock-grid">
+        {% for stock in results %}
+        <div class="stock-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div class="pharmacy-name">{{ stock.pharmacy.name }}</div>
+                <div class="availability-badge in-stock">In Stock</div>
+            </div>
+
+            <div style="color: #718096; font-size: 0.95rem;">
+                📍 {{ stock.pharmacy.address }}, {{ stock.pharmacy.city }}
+            </div>
+
+            <div
+                style="margin: 0.5rem 0; padding: 1rem; background: #f7fafc; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 600;">{{ stock.medicine_name }} {{ stock.dosage }}</span>
+                <span class="price-tag">${{ stock.price }}</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: auto;">
+                <a href="tel:{{ stock.pharmacy.phone }}" class="btn"
+                    style="flex: 1; padding: 0.6rem; border: 1px solid #cbd5e0; background: white; color: #4a5568; font-size: 0.9rem;">📞
+                    Call</a>
+                <a href="https://www.google.com/maps/search/?api=1&query={{ stock.pharmacy.address|urlencode }}"
+                    target="_blank" class="btn"
+                    style="flex: 1; padding: 0.6rem; border: 1px solid #cbd5e0; background: white; color: #4a5568; font-size: 0.9rem;">📍
+                    Directions</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-results">
+        <div style="font-size: 4rem; margin-bottom: 1.5rem;">🔍</div>
+        <h2>No Availability Found</h2>
+        <p style="color: #718096; max-width: 500px; margin: 1rem auto;">We couldn't find any pharmacies with "{{ query
+            }}" in stock. Try searching for a different medicine or generic name.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary" style="margin-top: 1.5rem;">Back to Home</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

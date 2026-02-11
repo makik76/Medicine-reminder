@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Reminders | MediCare+{% endblock %}
+
+{% block content %}
+<!-- Dashboard -->
+<section class="dashboard">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>📅 Today's Medicine Reminders</h1>
+            <p>{{ today|date:"l, F j, Y" }}</p>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-bottom: 2rem;">
+            <a href="{% url 'add_medicine' %}" class="btn btn-signup" style="background: #28a745; color: white;">+
+                Add Medicine</a>
+            <a href="{% url 'add_reminder' %}" class="btn btn-signup">+ Set Reminder</a>
+        </div>
+
+        <div class="reminders-grid">
+            {% for reminder in reminders %}
+            <div class="reminder-card-large" {% if reminder.status == 'taken' %}style="opacity: 0.7;" {% endif %}>
+                <div class="reminder-header">
+                    <div class="reminder-time">{{ reminder.reminder_time|time:"g:i A" }}</div>
+                    <span class="reminder-status status-{{ reminder.status }}">
+                        {{ reminder.get_status_display }}
+                    </span>
+                    {% if reminder.status == 'pending' %}
+                    <a href="https://wa.me/{{ profile.phone }}?text=Hi, this is a reminder to take your {{ reminder.medicine.name }} ({{ reminder.medicine.dosage }})."
+                        target="_blank" title="Send WhatsApp Reminder"
+                        style="font-size: 1.5rem; text-decoration: none;">💬</a>
+                    {% endif %}
+                </div>
+                <div class="medicine-details">
+                    <a href="{% url 'medicine_detail' reminder.medicine.id %}"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>💊 {{ reminder.medicine.name }}</h3>
+                    </a>
+                    <p><strong>Dosage:</strong> {{ reminder.medicine.dosage }}</p>
+                    <p><strong>Instructions:</strong> {{ reminder.medicine.instructions|truncatechars:100 }}</p>
+                    <p><strong>Purpose:</strong> {{ reminder.medicine.purpose }}</p>
+                </div>
+                {% if reminder.status == 'pending' %}
+                <div class="medicine-actions">
+                    <form action="{% url 'room' %}" method="POST" style="flex: 1; display: flex; gap: 1rem;">
+                        {% csrf_token %}
+                        <input type="hidden" name="reminder_id" value="{{ reminder.id }}">
+                        <button type="submit" name="action" value="taken" class="btn btn-take">✓ Mark as
+                            Taken</button>
+                        <button type="submit" name="action" value="skip" class="btn btn-skip">Skip</button>
+                    </form>
+                </div>
+                {% elif reminder.status == 'taken' %}
+                <p style="color: #28a745; margin-top: 1rem; font-weight: 600;">✓ Taken at {{
+                    reminder.next_reminder|time:"g:i A" }}</p>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div
+                style="grid-column: 1 / -1; text-align: center; padding: 4rem; background: white; border-radius: 20px;">
+                <h2 style="color: #666;">No reminders for today!</h2>
+                <p style="color: #999; margin-top: 1rem;">Click the buttons above to add your first medicine and set
+                    a reminder.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-dashboard" style="margin-top: 3rem;">
+            <div class="stats-card">
+                <div class="stat-visual">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" stroke-dasharray="{{ adherence_rate }}, 100"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text x="18" y="20.35" class="percentage">{{ adherence_rate }}%</text>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>Weekly Adherence</h3>
+                    <p>You've taken {{ taken_logs }} of {{ total_logs }} doses this week.</p>
+                </div>
+            </div>
+
+            <div class="stats-mini-grid">
+                <div class="mini-stat-card">
+                    <span class="icon">💊</span>
+                    <div class="val">{{ active_prescriptions }}</div>
+                    <div class="lab">Active Meds</div>
+                </div>
+                <div class="mini-stat-card">
+                    <span class="icon">🔔</span>
+                    <div class="val">{{ upcoming_today }}</div>
+                    <div class="lab">Upcoming</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pharmacy Finder Section -->
+        <div id="pharmacy"
+            style="margin-top: 3rem; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">🏥 Find Medicine at Nearby Pharmacies
+            </h2>
+            <form method="GET" action="#pharmacy" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <input type="text" name="pharmacy_search" value="{{ request.GET.pharmacy_search }}"
+                        placeholder="Enter medicine name or location..."
+                        style="width: 100%; padding: 1rem; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1rem;">
+                </div>
+                <button type="submit" class="btn-submit">Search Pharmacies</button>
+                {% if request.GET.pharmacy_search %}
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="{% url 'room' %}#pharmacy" style="color: #667eea; text-decoration: none;">Clear
+                        Search</a>
+                </div>
+                {% endif %}
+            </form>
+
+            <!-- Results -->
+            <div style="margin-top: 2rem;">
+                {% for pharmacy in pharmacies %}
+                <div class="reminder-card" style="animation: none;">
+                    <div
+                        class="med-icon {% if pharmacy.is_24_hours %}pharmacy-24h{% else %}pharmacy-regular{% endif %}">
+                        🏪
+                    </div>
+                    <div class="med-info" style="flex: 1;">
+                        <h4>{{ pharmacy.name }}</h4>
+                        <p>📍 {{ pharmacy.address }}, {{ pharmacy.city }}</p>
+                        <p style="font-size: 0.8rem; color: #888;">📞 {{ pharmacy.phone }} | {{
+                            pharmacy.opening_hours }}</p>
+                    </div>
+                    {% if pharmacy.is_24_hours %}
+                    <span class="badge-24h">24H</span>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p style="text-align: center; color: #999; padding: 2rem;">No pharmacies found matching your search.
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-dashboard {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .stats-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .circular-chart {
+        display: block;
+        margin: 10px auto;
+        max-width: 120px;
+        max-height: 120px;
+    }
+
+    .circle-bg {
+        fill: none;
+        stroke: #eee;
+        stroke-width: 3.8;
+    }
+
+    .circle {
+        fill: none;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        animation: progress 1s ease-out forwards;
+        stroke: #667eea;
+    }
+
+    @keyframes progress {
+        0% {
+            stroke-dasharray: 0 100;
+        }
+    }
+
+    .percentage {
+        fill: #333;
+        font-family: sans-serif;
+        font-size: 0.5rem;
+        text-anchor: middle;
+        font-weight: bold;
+    }
+
+    .stats-mini-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .mini-stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .mini-stat-card:hover {
+        border: 1px solid #667eea;
+    }
+
+    .mini-stat-card .icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .mini-stat-card .val {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .mini-stat-card .lab {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    @media (max-width: 768px) {
+        .stats-dashboard {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .pharmacy-24h {
+        background: #28a745 !important;
+    }
+
+    .pharmacy-regular {
+        background: #17a2b8 !important;
+    }
+
+    .badge-24h {
+        background: #e1f5fe;
+        color: #01579b;
+        padding: 0.2rem 0.6rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+</style>
+{% endblock %}

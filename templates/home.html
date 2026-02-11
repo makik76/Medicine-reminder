@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MediCare+ | Never Miss Your Medicine Again{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1>Never Miss Your Medicine Again</h1>
+            <p>Smart reminders, pharmacy availability, and better health outcomes - all in one place. Take control
+                of your medication adherence today.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="btn btn-primary">Get Started Free</a>
+                <a href="{% url 'demo' %}" class="btn btn-secondary">Watch Demo</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <a href="{% url 'demo' %}" class="reminder-card"
+                        style="text-decoration: none; color: inherit; cursor: pointer;">
+                        <div class="med-icon">💊</div>
+                        <div class="med-info">
+                            <h4>Aspirin 100mg</h4>
+                            <p>⏰ Take at 9:00 AM</p>
+                        </div>
+                    </a>
+                    <a href="{% url 'demo' %}" class="reminder-card"
+                        style="text-decoration: none; color: inherit; cursor: pointer;">
+                        <div class="med-icon">💉</div>
+                        <div class="med-info">
+                            <h4>Insulin Shot</h4>
+                            <p>⏰ Take at 2:00 PM</p>
+                        </div>
+                    </a>
+                    <a href="{% url 'demo' %}" class="reminder-card"
+                        style="text-decoration: none; color: inherit; cursor: pointer;">
+                        <div class="med-icon">💊</div>
+                        <div class="med-info">
+                            <h4>Vitamin D</h4>
+                            <p>⏰ Take at 8:00 PM</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Medicine Search Section -->
+<section class="search-section" style="padding: 4rem 5%; background: white;">
+    <div class="search-container" style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem; color: #333;">Check Medicine Availability</h2>
+        <p style="color: #666; margin-bottom: 2rem;">Search for any medication to find nearby pharmacies with real-time
+            stock information.</p>
+        <form action="{% url 'medicine_search' %}" method="GET"
+            style="display: flex; gap: 1rem; background: #f8f9fa; padding: 0.5rem; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+            <input type="text" name="q" placeholder="Enter medicine name (e.g., Insulin, Aspirin)..."
+                style="flex: 1; border: none; background: transparent; padding: 1rem 2rem; font-size: 1.1rem; outline: none; border-radius: 50px;">
+            <button type="submit" class="btn btn-primary"
+                style="margin: 0; border-radius: 50px; padding: 1rem 3rem;">Search Now</button>
+        </form>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <div class="features-container">
+        <h2 class="section-title">Powerful Features for Better Health</h2>
+        <p class="section-subtitle">Everything you need to manage your medications effectively</p>
+
+        <div class="features-grid">
+            <a href="{% url 'room' %}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #e1f5fe; color: #01579b;">⏰</div>
+                    <h3>Smart Reminders</h3>
+                    <p>Never miss a dose again. Get intelligent notifications via email and WhatsApp that adapt to your
+                        schedule.</p>
+                    <span class="feature-btn">Try Now &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'room' %}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #fff3e0; color: #e65100;">📊</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your adherence rate and see detailed analytics. Share progress reports with your
+                        healthcare provider.</p>
+                    <span class="feature-btn">View Stats &rarr;</span>
+                </div>
+            </a>
+
+            <a href="#search-section" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #f3e5f5; color: #4a148c;">🏥</div>
+                    <h3>Find Pharmacies</h3>
+                    <p>Locate nearby pharmacies and check real-time medicine availability. Compare prices instantly.</p>
+                    <span class="feature-btn">Search Now &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'how_it_works' %}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #e8f5e9; color: #1b5e20;">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your health data is protected with bank-level encryption and HIPAA compliance. We take privacy
+                        seriously.</p>
+                    <span class="feature-btn">Learn More &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'room' %}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #ffebee; color: #b71c1c;">📱</div>
+                    <h3>Quick Alerts</h3>
+                    <p>Instant browser notifications and audio alarms ensure you stay on track even in the background.
+                    </p>
+                    <span class="feature-btn">Setup Alerts &rarr;</span>
+                </div>
+            </a>
+
+            <a href="{% url 'settings' %}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #e0f2f1; color: #004d40;">👨‍⚕️</div>
+                    <h3>Caretaker Sync</h3>
+                    <p>Invite family members to receive notifications if you miss a dose, ensuring an extra layer of
+                        safety.</p>
+                    <span class="feature-btn">Configure &rarr;</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="stats-container">
+        <div class="stat-item">
+            <h2>50K+</h2>
+            <p>Active Users</p>
+        </div>
+        <div class="stat-item">
+            <h2>1M+</h2>
+            <p>Reminders Sent</p>
+        </div>
+        <div class="stat-item">
+            <h2>85%</h2>
+            <p>Adherence Rate</p>
+        </div>
+        <div class="stat-item">
+            <h2>1000+</h2>
+            <p>Partner Pharmacies</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="cta-container">
+        <h2>Ready to Take Control of Your Health?</h2>
+        <p>Join thousands of users who are improving their medication adherence and living healthier lives.</p>
+        <a href="{% url 'signup' %}" class="btn btn-primary">Start Your Free Trial</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .feature-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .feature-card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-btn {
+        margin-top: auto;
+        font-weight: 600;
+        color: #667eea;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card-link:hover .feature-btn {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .feature-card-link:hover .feature-card {
+        background: #fff;
+        border-color: #667eea;
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card-link:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .hero-content h1 span {
+        display: block;
+        color: #ff9a9e;
+    }
+</style>
+{% endblock %}

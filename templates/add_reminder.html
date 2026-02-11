@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Set Reminder | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 100px auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 25px;
+        padding: 3rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .form-header h1 {
+        color: #333;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: #666;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-actions {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-cancel {
+        background: #e9ecef;
+        color: #495057;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        flex: 1;
+    }
+
+    .btn-submit-large {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        flex: 2;
+        transition: all 0.3s;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .medicine-selection {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1>⏰ Set Reminder</h1>
+            <p>When should we remind you to take your medicine?</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="medicine-selection">
+                <label for="id_medicine">Select Existing Medicine</label>
+                {{ form.medicine }}
+                <div style="text-align: center; margin: 1rem 0; color: #999; font-weight: 600;">— OR —</div>
+                <label for="id_medicine_name">Type New Medicine Name</label>
+                {{ form.medicine_name }}
+                <div style="margin-top: 1rem;">
+                    <label for="id_dosage">Dosage</label>
+                    {{ form.dosage }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_reminder_time">Reminder Time</label>
+                {{ form.reminder_time }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_frequency">Frequency</label>
+                {{ form.frequency }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_notes">Special Notes (Optional)</label>
+                {{ form.notes }}
+            </div>
+
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem; color: #333;">Notification Preferences</h4>
+                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                    <label
+                        style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer; font-weight: normal;">
+                        {{ form.notify_by_email }}
+                        <span>Email Notification</span>
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer; font-weight: normal;">
+                        {{ form.notify_by_whatsapp }}
+                        <span>WhatsApp Quick Link</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'room' %}" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-submit-large">Set Reminder</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

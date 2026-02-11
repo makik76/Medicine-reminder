@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}How It Works | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .how-it-works-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 5rem 2rem;
+        text-align: center;
+    }
+
+    .how-it-works-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .how-it-works-hero p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+        animation: fadeInUp 1s ease;
+    }
+
+    .steps-section {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+    }
+
+    .step-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 5rem;
+        align-items: center;
+    }
+
+    .step-item:nth-child(even) {
+        direction: rtl;
+    }
+
+    .step-item:nth-child(even)>* {
+        direction: ltr;
+    }
+
+    .step-content {
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .step-number {
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        font-size: 1.8rem;
+        font-weight: bold;
+        line-height: 60px;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .step-content h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+
+    .step-content p {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .step-features {
+        list-style: none;
+        padding: 0;
+        margin-top: 1.5rem;
+    }
+
+    .step-features li {
+        padding: 0.8rem 0;
+        color: #555;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .step-features li:before {
+        content: "✓";
+        color: #28a745;
+        font-weight: bold;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .step-visual {
+        background: #f8f9fa;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: fadeInRight 1s ease;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .visual-icon {
+        font-size: 8rem;
+        opacity: 0.3;
+    }
+
+    .benefits-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 5rem 2rem;
+        margin-top: 4rem;
+    }
+
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto 0;
+    }
+
+    .benefit-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .benefit-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .benefit-card .icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .benefit-card h3 {
+        color: #333;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .benefit-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .cta-section-hiw {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+    }
+
+    .cta-section-hiw h2 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-section-hiw p {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+        .step-item {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .step-item:nth-child(even) {
+            direction: ltr;
+        }
+
+        .how-it-works-hero h1 {
+            font-size: 2rem;
+        }
+
+        .how-it-works-hero p {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="how-it-works-hero">
+    <h1>🚀 How MediCare+ Works</h1>
+    <p>A simple, powerful system designed to help you never miss a dose. Follow these steps to take control of your
+        medication adherence and improve your health outcomes.</p>
+</section>
+
+<!-- Steps Section -->
+<section class="steps-section">
+    <!-- Step 1 -->
+    <div class="step-item">
+        <div class="step-content">
+            <div class="step-number">1</div>
+            <h2>Create Your Account</h2>
+            <p>Getting started with MediCare+ is quick and easy. Sign up with your email address and create a secure
+                password. Your account is HIPAA-compliant and fully encrypted to protect your sensitive health
+                information.</p>
+            <ul class="step-features">
+                <li>Simple registration process in under 60 seconds</li>
+                <li>Secure, encrypted data storage</li>
+                <li>No credit card required for the free trial</li>
+                <li>Instant access to all features</li>
+            </ul>
+        </div>
+        <div class="step-visual">
+            <div class="visual-icon">📝</div>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-item">
+        <div class="step-content">
+            <div class="step-number">2</div>
+            <h2>Add Your Medications</h2>
+            <p>Input all your medications into the system with detailed information. Include dosage, frequency, and
+                special instructions. Our smart system organizes everything for you and makes it easy to manage
+                multiple prescriptions.</p>
+            <ul class="step-features">
+                <li>Enter medicine name, dosage, and instructions</li>
+                <li>Add prescribing doctor and prescription date</li>
+                <li>Track side effects and special notes</li>
+                <li>Manage unlimited medications on any plan</li>
+            </ul>
+        </div>
+        <div class="step-visual">
+            <div class="visual-icon">💊</div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-item">
+        <div class="step-content">
+            <div class="step-number">3</div>
+            <h2>Set Smart Reminders</h2>
+            <p>Configure personalized reminders for each medication. Choose your preferred reminder time, frequency,
+                and notification method. Our intelligent system ensures you receive timely alerts exactly when you
+                need them.</p>
+            <ul class="step-features">
+                <li>Customize reminder times for each medication</li>
+                <li>Choose notification method: email, SMS, or push</li>
+                <li>Set daily, weekly, or custom schedules</li>
+                <li>Snooze or reschedule if needed</li>
+            </ul>
+        </div>
+        <div class="step-visual">
+            <div class="visual-icon">⏰</div>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-item">
+        <div class="step-content">
+            <div class="step-number">4</div>
+            <h2>Track Your Adherence</h2>
+            <p>Monitor your medication compliance with detailed analytics and visual reports. See your adherence
+                rate, identify patterns, and share progress reports with your healthcare provider for better care
+                coordination.</p>
+            <ul class="step-features">
+                <li>Real-time adherence tracking and statistics</li>
+                <li>Visual reports and analytics dashboard</li>
+                <li>History of all medication intake</li>
+                <li>Export reports to share with doctors</li>
+            </ul>
+        </div>
+        <div class="step-visual">
+            <div class="visual-icon">📊</div>
+        </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-item">
+        <div class="step-content">
+            <div class="step-number">5</div>
+            <h2>Find Nearby Pharmacies</h2>
+            <p>Never run out of medication again. Use our pharmacy finder to locate nearby pharmacies, check
+                medicine availability in real-time, and compare prices. Save time and money while ensuring you
+                always have your medications on hand.</p>
+            <ul class="step-features">
+                <li>Search for medicines at nearby pharmacies</li>
+                <li>Real-time stock availability information</li>
+                <li>Compare prices across different pharmacies</li>
+                <li>Get directions to your chosen pharmacy</li>
+            </ul>
+        </div>
+        <div class="step-visual">
+            <div class="visual-icon">🏥</div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+    <div class="features-container">
+        <h2 class="section-title" style="text-align: center; color: #333;">Why Choose MediCare+?</h2>
+        <p class="section-subtitle" style="text-align: center; color: #555;">Proven benefits for patients and
+            healthcare providers</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="icon">🎯</div>
+                <h3>85% Improvement</h3>
+                <p>Average increase in medication adherence rate among our users compared to manual tracking
+                    methods.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">⏱️</div>
+                <h3>Save 2+ Hours Weekly</h3>
+                <p>Automated reminders and scheduling save you valuable time previously spent managing medications
+                    manually.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">💰</div>
+                <h3>Reduce Healthcare Costs</h3>
+                <p>Better adherence leads to fewer hospital visits and complications, saving you money on healthcare
+                    expenses.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🔐</div>
+                <h3>100% Secure</h3>
+                <p>HIPAA-compliant platform with bank-level encryption ensures your health data is always safe and
+                    private.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">📱</div>
+                <h3>Access Anywhere</h3>
+                <p>Seamless sync across all your devices - web, iOS, and Android. Your data is always available when
+                    you need it.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🤝</div>
+                <h3>Healthcare Integration</h3>
+                <p>Easy sharing with doctors and caregivers enables better coordination and more personalized care.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section-hiw">
+    <h2>Ready to Get Started?</h2>
+    <p>Join thousands of users who have improved their medication adherence and are living healthier, more confident
+        lives with MediCare+.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{% url 'signup' %}" class="btn btn-primary">Start Free Trial</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Learn More</a>
+    </div>
+</section>
+{% endblock %}

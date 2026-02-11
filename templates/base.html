@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediCare+{% endblock %}</title>
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <div class="logo-icon">💊</div>
+                MediCare+
+            </a>
+            <ul class="nav-links">
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'room' %}">Dashboard</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                <li><a href="{% url 'settings' %}">Settings</a></li>
+                {% else %}
+                <li><a href="{% url 'home' %}#features">Features</a></li>
+                <li><a href="{% url 'how_it_works' %}">How It Works</a></li>
+                <li><a href="{% url 'pricing' %}">Pricing</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                {% endif %}
+            </ul>
+            <div class="nav-buttons">
+                {% if user.is_authenticated %}
+                <span style="color: white; margin-right: 1rem; align-self: center;">Hi, {{
+                    user.first_name|default:user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn btn-login">Logout</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-signup">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+        <div class="messages-container" style="max-width: 1200px; margin: 80px auto 0; padding: 1rem 5%;">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MediCare+. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms
+                of Service</a></p>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div id="chatWidget" class="chat-widget-container">
+        <div id="chatBubble" onclick="toggleChat()" class="chat-bubble-btn">
+            <div style="font-size: 2rem; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">💬</div>
+        </div>
+
+        <div id="chatWindow" class="chat-window">
+            <div class="chat-header">
+                <div
+                    style="width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+                    👨‍⚕️</div>
+                <div style="flex: 1;">
+                    <h4 style="margin: 0; font-size: 1rem; letter-spacing: 0.5px;">MediCare+ Assistant</h4>
+                    <div style="display: flex; align-items: center; gap: 0.4rem; margin-top: 0.2rem;">
+                        <span
+                            style="width: 8px; height: 8px; background: #00ff88; border-radius: 50%; box-shadow: 0 0 10px #00ff88;"></span>
+                        <p style="margin: 0; font-size: 0.7rem; opacity: 0.9; font-weight: 500;">Always here for you</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="chat-close-btn" aria-label="Close Chat">✕</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="msg-bot msg-anim">👋 Welcome! I'm your MediCare+ assistant. How can I help you today?</div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask me anything...">
+                <button onclick="sendMessage()" class="chat-send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.classList.toggle('active');
+            if (win.classList.contains('active')) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const indicator = document.getElementById('typingIndicator');
+            const messageText = input.value.trim();
+
+            if (messageText) {
+                const userMsg = document.createElement('div');
+                userMsg.className = 'msg-user msg-anim';
+                userMsg.innerText = messageText;
+                messages.appendChild(userMsg);
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+
+                indicator.style.display = 'block';
+                messages.scrollTop = messages.scrollHeight;
+
+                try {
+                    const response = await fetch('/api/chat/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: messageText })
+                    });
+
+                    const data = await response.json();
+                    indicator.style.display = 'none';
+
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'msg-bot msg-anim';
+                    botMsg.innerHTML = marked.parse(data.response || "I'm sorry, I couldn't process that.");
+                    messages.appendChild(botMsg);
+                    messages.scrollTop = messages.scrollHeight;
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    indicator.style.display = 'none';
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'msg-bot msg-anim';
+                    errorMsg.innerText = "Connection lost. Please try again.";
+                    messages.appendChild(errorMsg);
+                    messages.scrollTop = messages.scrollHeight;
+                }
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+
+    {% if user.is_authenticated %}
+    <script>
+        function checkReminders() {
+            fetch('{% url "check_reminders" %}')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.reminders && data.reminders.length > 0) {
+                        data.reminders.forEach(reminder => triggerAlarm(reminder));
+                    }
+                }).catch(err => console.error(err));
+        }
+
+        function triggerAlarm(reminder) {
+            alert(`⏰ Time for ${reminder.medicine_name}!`);
+            const msg = new SpeechSynthesisUtterance(`Reminder: it is time to take your ${reminder.medicine_name}.`);
+            window.speechSynthesis.speak(msg);
+        }
+
+        setInterval(checkReminders, 60000);
+        checkReminders();
+    </script>
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

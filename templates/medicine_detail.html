@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Medicine Details | MediCare+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .medicine-detail-hero {
+        background: linear-gradient(135deg, var(--color-start) 0%, var(--color-end) 100%);
+        color: white;
+        padding: 5rem 2rem 3rem;
+        text-align: center;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .medicine-detail-container {
+        max-width: 900px;
+        margin: -3rem auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .medicine-card-large {
+        background: white;
+        border-radius: 30px;
+        padding: 3rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        animation: slideUp 0.8s ease;
+    }
+
+    .medicine-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .medicine-icon-large {
+        width: 100px;
+        height: 100px;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        background: linear-gradient(135deg, var(--color-start) 0%, var(--color-end) 100%);
+        animation: pulse 2s infinite;
+    }
+
+    .medicine-title h1 {
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 2.5rem;
+    }
+
+    .medicine-title p {
+        color: #666;
+        font-size: 1.2rem;
+    }
+
+    .detail-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .detail-section h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .detail-section p {
+        color: #555;
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+    .reminder-info {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .reminder-time-large {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #667eea;
+        text-align: center;
+        margin: 1rem 0;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 1.2rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-taken {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-taken:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-skip-action {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-skip-action:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+    }
+
+    .btn-back {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+
+    .btn-back:hover {
+        background: #667eea;
+        color: white;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="medicine-detail-hero"
+    style="--color-start: {{ medicine.color_start|default:'#667eea' }}; --color-end: {{ medicine.color_end|default:'#764ba2' }};">
+    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Medicine Details</h1>
+    <p style="font-size: 1.2rem; opacity: 0.9;">Everything you need to know about this medication</p>
+</section>
+
+<section class="medicine-detail-container">
+    <div class="medicine-card-large"
+        style="--color-start: {{ medicine.color_start|default:'#667eea' }}; --color-end: {{ medicine.color_end|default:'#764ba2' }};">
+        <div class="medicine-header">
+            <div class="medicine-icon-large"
+                style="--color-start: {{ medicine.color_start|default:'#f093fb' }}; --color-end: {{ medicine.color_end|default:'#f5576c' }};">
+                {{ medicine.icon|default:'💊' }}
+            </div>
+            <div class="medicine-title">
+                <h1>{{ medicine.name }}</h1>
+                <p>{{ medicine.dosage }}</p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>⏰ Reminder Schedule</h3>
+            <div class="reminder-info">
+                <p style="text-align: center; color: #666; margin-bottom: 0.5rem;">Take at</p>
+                <div class="reminder-time-large">{{ medicine.time }}</div>
+                <p style="text-align: center; color: #666;">{{ medicine.frequency|default:'Daily' }}</p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>📋 Instructions</h3>
+            <p>{{ medicine.instructions }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>🎯 Purpose</h3>
+            <p>{{ medicine.purpose }}</p>
+        </div>
+
+        {% if medicine.side_effects %}
+        <div class="detail-section">
+            <h3>⚠️ Possible Side Effects</h3>
+            <p>{{ medicine.side_effects }}</p>
+        </div>
+        {% endif %}
+
+        {% if medicine.doctor %}
+        <div class="detail-section">
+            <h3>👨‍⚕️ Prescribing Doctor</h3>
+            <p>{{ medicine.doctor }}</p>
+        </div>
+        {% endif %}
+
+        <div class="action-buttons">
+            <button class="btn-action btn-taken" onclick="markAsTaken()">
+                ✓ Mark as Taken
+            </button>
+            <button class="btn-action btn-skip-action" onclick="skipDose()">
+                ⊘ Skip This Dose
+            </button>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'room' %}" class="btn-action btn-back">
+                ← Back to Reminders
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function markAsTaken() {
+        if (confirm('Mark this medicine as taken?')) {
+            const btn = event.target;
+            btn.innerHTML = '✓ Marked as Taken!';
+            btn.style.background = '#28a745';
+
+            setTimeout(() => {
+                window.location.href = "{% url 'room' %}";
+            }, 1000);
+        }
+    }
+
+    function skipDose() {
+        if (confirm('Skip this dose?')) {
+            window.location.href = "{% url 'room' %}";
+        }
+    }
+</script>
+{% endblock %}
